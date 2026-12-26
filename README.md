@@ -1,26 +1,20 @@
-# Enterprise Network & Security Labs (Cisco Packet Tracer)
+# Enterprise Network & Security Labs (CY Tech Coursework Notes)
 
-Academic network architecture and security labs completed at **CY Tech (Computer Science Engineering – Year 4 / M1)** in Sept.–Oct. 2026.
+Technical lab notes and Cisco IOS configuration references from the **Networking & Security** labs completed at **CY Tech (Computer Science Engineering – Year 4 / M1)** in Sept.–Oct. 2026 using **Cisco Packet Tracer** and **Wireshark**.
 
-## Overview
+> *Note: Original university Packet Tracer lab files (`.pkt`) are intentionally omitted; this repository documents the architecture concepts, Cisco IOS configurations, and verification methodology practiced during the labs.*
 
-This repository contains the Cisco Packet Tracer topology (`master-network-static-routing-acl.pkt`) designed to build and secure a multi-segment enterprise network.
+## Lab Objectives & Security Controls
 
-### Implemented Concepts & Security Controls
-- **Network Segmentation (VLANs):** Logical separation of hosts and departments to limit broadcast domains and isolate traffic.
-- **Inter-VLAN Routing:** Configured routing between segmented VLANs while controlling traffic paths.
-- **Static Routing:** Full end-to-end Layer 3 connectivity configured across enterprise routers.
-- **NAT (Network Address Translation):** Address translation between internal private subnets and external networks.
-- **Access Control Lists (ACLs):** Traffic filtering and perimeter access control rules ready for deployment and verification.
-- **Traffic & Connectivity Verification:** End-to-end reachability tests and packet/flow inspection (Packet Tracer Simulation Mode / Wireshark).
+1. **VLAN Segmentation:** Isolate departments/hosts into separate Layer 2 broadcast domains to reduce the attack surface and limit lateral movement.
+2. **Inter-VLAN Routing (Router-on-a-Stick):** Route authorized traffic between VLANs via 802.1Q trunking and router sub-interfaces.
+3. **Static Routing:** Configure deterministic Layer 3 routes across multi-router enterprise topologies for full subnet reachability.
+4. **NAT / PAT:** Translate internal private RFC 1918 addresses to external addresses while hiding internal addressing structure.
+5. **Access Control Lists (ACLs):** Apply standard and extended ACLs on router interfaces to filter traffic by source/destination IP, protocol, and port.
+6. **Verification & Troubleshooting:** Validate end-to-end connectivity, inspect routing/NAT/ACL tables, and analyze traffic flows.
 
-## Files
-- `master-network-static-routing-acl.pkt` — Full enterprise topology with static routing configured and ACL deployment ready.
-
-## How to Open
-1. Install **Cisco Packet Tracer** (version 8.x or newer recommended).
-2. Open `master-network-static-routing-acl.pkt`.
-3. Inspect router/switch running configurations (`show running-config`, `show ip route`, `show vlan brief`, `show access-lists`) and test connectivity across subnets.
+## Contents
+- [`lab-configs.md`](./lab-configs.md) — Clean Cisco IOS command reference for VLANs, Inter-VLAN routing, static routing, NAT/PAT, ACLs, and verification commands practiced in the labs.
 
 ---
-*Author: Hicham Ahsaini — 4th-Year Computer Science Engineering Student @ CY Tech ([LinkedIn](https://www.linkedin.com/in/hicham-ahsaini/))*
+*Academic lab notes compiled at CY Tech — Hicham Ahsaini ([LinkedIn](https://www.linkedin.com/in/hicham-ahsaini/))*
